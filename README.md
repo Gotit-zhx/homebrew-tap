@@ -1,50 +1,36 @@
-# Homebrew Tap for DockFlip & TopSwitch
+# Homebrew Tap
 
-Official Homebrew Cask tap for [@Gotit-zhx](https://github.com/Gotit-zhx)’s native Swift macOS screen-edge utilities (**macOS 13+ · Apple Silicon & Intel · MIT Open Source · 100% Offline**).
+Personal [Homebrew](https://brew.sh) tap for [@Gotit-zhx](https://github.com/Gotit-zhx)’s open-source macOS apps and tools.
 
-## One-Line Install
+## Install
 
-No separate `brew tap` or `brew trust` step required — using the fully qualified cask name automatically taps this repository and authorizes only the cask you install (compatible with Homebrew 6+ Tap Trust).
-
-### DockFlip — Click the active Dock icon to hide/minimize & right-click Mission Control previews to close
+No separate `brew tap` or `brew trust` step is required — installing with the full `gotit-zhx/tap/<name>` path taps this repository and authorizes only that package (compatible with Homebrew 6+ [Tap Trust](https://docs.brew.sh/Tap-Trust)):
 
 ```bash
-brew install --cask gotit-zhx/tap/dockflip
+# macOS apps (Casks)
+brew install --cask gotit-zhx/tap/<cask>
+
+# CLI tools (Formulae)
+brew install gotit-zhx/tap/<formula>
 ```
 
-- Website: https://gotit-zhx.github.io/dock-flip/ · [中文](https://gotit-zhx.github.io/dock-flip/zh/)
-- Repository: https://github.com/Gotit-zhx/dock-flip
-
-### TopSwitch — Scroll anywhere on the macOS menu bar to switch Spaces & native `⌘Tab` apps
+Browse available packages in [`Casks/`](Casks/) (or `Formula/` when present), or list them from Terminal:
 
 ```bash
-brew install --cask gotit-zhx/tap/topswitch
-```
-
-- Website: https://gotit-zhx.github.io/top-switch/ · [中文](https://gotit-zhx.github.io/top-switch/zh/)
-- Repository: https://github.com/Gotit-zhx/top-switch
-
-### Install Both Companion Apps Together
-
-```bash
-brew install --cask gotit-zhx/tap/dockflip gotit-zhx/tap/topswitch
+brew tap gotit-zhx/tap && brew tap-info gotit-zhx/tap
 ```
 
 ## Upgrade & Uninstall
 
-Quit the running app(s) before upgrading:
-
 ```bash
 # Upgrade
-brew upgrade --cask dockflip
-brew upgrade --cask topswitch
+brew upgrade --cask <cask>     # or: brew upgrade <formula>
 
-# Uninstall (add --zap to also remove local preferences)
-brew uninstall --cask dockflip
-brew uninstall --cask topswitch
+# Uninstall (add --zap for casks to also clear local preferences)
+brew uninstall --cask <cask>   # or: brew uninstall <formula>
 ```
 
-## Notes on Signing & Sync
+## Notes
 
-- Both apps are free, open-source, self-signed macOS utilities (not Apple notarized). Verify releases against the `.sha256` digests published in each repository’s GitHub Releases and follow [Apple’s guide](https://support.apple.com/en-us/102445) under **System Settings → Privacy & Security** if prompted on first launch.
-- Cask definitions in [`Casks/`](Casks/) are automatically synced from [`Gotit-zhx/dock-flip`](https://github.com/Gotit-zhx/dock-flip/blob/main/Casks/dockflip.rb) and [`Gotit-zhx/top-switch`](https://github.com/Gotit-zhx/top-switch/blob/main/Casks/topswitch.rb).
+- Casks in this tap may distribute free, self-signed open-source macOS builds without paid Apple notarization. Check each upstream repository’s release checksums and follow [Apple’s official guidance](https://support.apple.com/en-us/102445) if macOS prompts on first launch.
+- Package definitions are synced automatically from their upstream repositories under [@Gotit-zhx](https://github.com/Gotit-zhx). Licensed under [MIT](LICENSE).

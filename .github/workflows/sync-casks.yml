@@ -18,7 +18,7 @@ jobs:
       - name: Checkout homebrew-tap
         uses: actions/checkout@v4
 
-      - name: Sync & validate Casks from Gotit-zhx/dock-flip and Gotit-zhx/top-switch
+      - name: Sync & validate upstream Casks
         run: python3 scripts/sync_casks.py
 
       - name: Commit & push Cask updates if changed

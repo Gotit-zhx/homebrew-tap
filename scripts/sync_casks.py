@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync authoritative Homebrew Casks from Gotit-zhx/dock-flip and Gotit-zhx/top-switch."""
+"""Sync authoritative Homebrew Casks from configured upstream repositories."""
 
 from __future__ import annotations
 
